@@ -15,6 +15,23 @@ A console-based Banking Management System built with **Python**, **Object-Orient
 - Persistent local storage using a JSON file
 - PIN stored as a salted hash rather than plain text
 
+## Application Screenshots
+
+### Login Screen
+The account number is blurred in this screenshot for privacy.
+
+![Login Screen](screenshots/login-screen.png)
+
+### Main Menu
+The menu provides access to the available banking operations.
+
+![Main Menu](screenshots/main-menu.png)
+
+### Mini Statement
+The sample statement shows an opening balance, PIN change, deposit and withdrawal. The displayed final balance is ₹11,500.
+
+![Mini Statement](screenshots/mini-statement.png)
+
 ## Technology Used
 
 - Python 3
@@ -32,6 +49,10 @@ A console-based Banking Management System built with **Python**, **Object-Orient
     ├── main.py
     ├── account_data.json  # Created automatically when the app runs
     ├── README.md
+    ├── screenshots/
+    │   ├── login-screen.png
+    │   ├── main-menu.png
+    │   └── mini-statement.png
     └── .gitignore
 
 ## How to Run
