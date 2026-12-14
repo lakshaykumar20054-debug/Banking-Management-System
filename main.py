@@ -158,7 +158,7 @@ def read_amount(prompt):
 
 
 def show_statement(account):
-    print("\\n" + "=" * 72)
+    print("\n" + "=" * 72)
     print("                              MINI STATEMENT")
     print("=" * 72)
     print(f"{'DATE & TIME':<23} {'TRANSACTION':<16} {'AMOUNT':>12} {'BALANCE':>14}")
@@ -173,7 +173,7 @@ def show_statement(account):
 
 def banking_menu(account):
     while True:
-        print("\\n" + "=" * 42)
+        print("\n" + "=" * 42)
         print("          WELCOME TO PYTHON BANK")
         print("=" * 42)
         print("1. Balance Inquiry")
@@ -189,7 +189,7 @@ def banking_menu(account):
 
         try:
             if choice == "1":
-                print(f"\\nAvailable Balance: ₹{account.check_balance():,.2f}")
+                print(f"\nAvailable Balance: ₹{account.check_balance():,.2f}")
             elif choice == "2":
                 amount = read_amount("Enter deposit amount: ₹")
                 account.deposit(amount)
@@ -208,19 +208,19 @@ def banking_menu(account):
             elif choice == "5":
                 show_statement(account)
             elif choice == "6":
-                print("\\nACCOUNT DETAILS")
+                print("\nACCOUNT DETAILS")
                 print(f"Account Holder : {account.account_holder}")
                 print(f"Account Number : {account.account_number}")
                 print(f"Balance        : ₹{account.balance:,.2f}")
             elif choice == "7":
-                print("\\nThank you for using Python Bank. Goodbye!")
+                print("\nThank you for using Python Bank. Goodbye!")
                 break
             else:
                 print("Invalid choice. Please select a number from 1 to 7.")
         except (ValueError, OSError) as error:
             print(f"Error: {error}")
 
-        input("\\nPress Enter to return to the main menu...")
+        input("\nPress Enter to return to the main menu...")
 
 
 def main():
@@ -242,13 +242,13 @@ def main():
     print("=" * 42)
 
     for attempt in range(3):
-        entered_account = input("\\nEnter account number: ").strip()
+        entered_account = input("\nEnter account number: ").strip()
         entered_pin = input("Enter 4-digit PIN: ").strip()
         if (
             entered_account == account.account_number
             and account.verify_pin(entered_pin)
         ):
-            print(f"\\nLogin successful. Welcome, {account.account_holder}!")
+            print(f"\nLogin successful. Welcome, {account.account_holder}!")
             banking_menu(account)
             return
         remaining = 2 - attempt
