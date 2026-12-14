@@ -6,3 +6,6 @@ venv/
 .vscode/
 .idea/
 .DS_Store
+
+# Local account data (contains personal demo account state)
+account_data.json
