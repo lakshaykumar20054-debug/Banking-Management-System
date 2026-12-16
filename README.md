@@ -1,107 +1,130 @@
 # Banking Management System
 
-A console-based Banking Management System built with **Python**, **Object-Oriented Programming (OOP)** and **JSON file storage**. The application simulates basic ATM and banking operations through a simple menu-driven interface.
+<p align="center">
+  <img src="assets/banking-flow.svg" alt="Animated Banking Management System workflow" width="100%">
+</p>
+
+<p align="center">
+  <strong>Python • Object-Oriented Programming • JSON Persistence</strong><br>
+  A console-based ATM and banking workflow simulation built as a Python learning project.
+</p>
+
+---
+
+## Project Overview
+
+The Banking Management System simulates common ATM operations through a menu-driven Python application. It uses an object-oriented design and stores account information locally in a JSON file so that the balance and transaction history remain available after the program closes.
 
 ## Features
 
-- Account number and PIN authentication (maximum 3 attempts)
-- Balance inquiry
-- Cash deposit and withdrawal
-- Change 4-digit PIN
-- Mini statement showing the latest 5 transactions
-- Account details
-- Input validation and exception handling
-- Transaction timestamps
-- Persistent local storage using a JSON file
-- PIN stored as a salted hash rather than plain text
+| Feature | Description |
+|---|---|
+| Login authentication | Account number and PIN verification with a maximum of three attempts |
+| Balance inquiry | Displays the current account balance |
+| Cash deposit | Validates and records positive deposit amounts |
+| Cash withdrawal | Checks the available balance before withdrawal |
+| PIN management | Changes the four-digit PIN after verifying the current PIN |
+| Mini statement | Displays the latest five transactions with date and time |
+| Account details | Displays the demo account information |
+| Data persistence | Saves account details and transactions in a local JSON file |
+| PIN protection | Stores a salted PBKDF2-HMAC SHA-256 PIN hash, not the plain PIN |
 
-## Application Screenshots
+## Screenshots
 
-### Login Screen
-The account number is blurred in this screenshot for privacy.
+<p align="center">
+  <img src="screenshots/login-screen.png" alt="Application login screen" width="31%">
+  <img src="screenshots/main-menu.png" alt="Banking application main menu" width="31%">
+  <img src="screenshots/mini-statement.png" alt="Banking mini statement" width="31%">
+</p>
 
-![Login Screen](screenshots/login-screen.png)
+*Screenshots are sample application views. Do not use real banking credentials or personal financial information.*
 
-### Main Menu
-The menu provides access to the available banking operations.
+## Technology Stack
 
-![Main Menu](screenshots/main-menu.png)
-
-### Mini Statement
-The sample statement shows an opening balance, PIN change, deposit and withdrawal. The displayed final balance is ₹11,500.
-
-![Mini Statement](screenshots/mini-statement.png)
-
-## Technology Used
-
-- Python 3
-- Object-Oriented Programming (classes and objects)
-- Encapsulation
-- JSON file handling
-- hashlib and secrets for salted PIN hashing
-- Lists and dictionaries
-- Exception handling
-- datetime and pathlib modules
+- **Language:** Python 3
+- **Programming:** OOP, classes, objects and encapsulation
+- **Storage:** JSON file handling
+- **Security learning:** `hashlib`, `secrets` and salted PIN hashing
+- **Core concepts:** Lists, dictionaries, exception handling, file handling, `datetime` and `pathlib`
+- **Testing:** Python `unittest`
 
 ## Project Structure
 
-    Banking-Management-System/
-    ├── main.py
-    ├── account_data.json  # Created automatically when the app runs
-    ├── README.md
-    ├── screenshots/
-    │   ├── login-screen.png
-    │   ├── main-menu.png
-    │   └── mini-statement.png
-    └── .gitignore
+```text
+Banking-Management-System/
+├── main.py
+├── README.md
+├── requirements.txt
+├── LICENSE
+├── .gitignore
+├── assets/
+│   └── banking-flow.svg
+├── screenshots/
+│   ├── login-screen.png
+│   ├── main-menu.png
+│   └── mini-statement.png
+└── tests/
+    └── test_banking.py
+```
 
-## How to Run
+> `account_data.json` is generated automatically on first run and is intentionally excluded from Git.
 
-1. Install Python 3 on your computer.
-2. Clone this repository:
+## Getting Started
 
-       git clone https://github.com/lakshaykumar20054-debug/Banking-Management-System.git
+### 1. Clone the repository
 
-3. Open the project folder:
+```bash
+git clone https://github.com/lakshaykumar20054-debug/Banking-Management-System.git
+cd Banking-Management-System
+```
 
-       cd Banking-Management-System
+### 2. Run the application
 
-4. Run the application:
+Python 3 is required. The project uses only Python's standard library, so no external package installation is needed.
 
-       python main.py
+```bash
+python main.py
+```
 
-## First-Run Demo Login
+### 3. First-run demo credentials
 
-| Field | Demo Value |
+| Field | Demo value |
 |---|---|
-| Account Number | 1002003001 |
-| Initial PIN | 1234 |
-| Opening Balance | ₹10,000 |
+| Account number | `1002003001` |
+| Initial PIN | `1234` |
+| Opening balance | ₹10,000 |
 
-The initial PIN is shown only when the app creates the account data file for the first time. After changing the PIN, use your new PIN on the next run.
+The initial demo PIN is displayed only when the local account file is first created. If you change the PIN, use the new PIN on subsequent runs.
+
+## Run the Automated Tests
+
+From the project root, run:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The test suite covers deposits, withdrawals, insufficient-balance handling, invalid deposit amounts and PIN-change persistence. Run the tests locally before treating the project as fully verified.
 
 ## Data Persistence
 
-When the application runs for the first time, it automatically creates account_data.json in the same folder as main.py. The account balance, salted PIN hash and transaction history are saved there. Deposits, withdrawals and PIN changes are saved automatically, so the data remains available after closing and reopening the program.
+On first launch, the program creates `account_data.json` in the same folder as `main.py`. The file stores the demo account, salted PIN hash, current balance and transaction history. Successful deposits, withdrawals and PIN changes are saved automatically.
 
-**Important:** Keep account_data.json in the same folder as main.py. Do not delete it if you want to retain your current PIN, balance and transaction history. The file is excluded from GitHub through .gitignore, so your local account data is not uploaded to the repository.
+**Keep this file in the project folder.** Back it up before making manual changes. It is excluded from GitHub so your local account state is not published.
 
 ## Learning Outcomes
 
-This project demonstrates how to:
-- Design a class to represent a bank account.
-- Use encapsulation to protect PIN-related data.
-- Save and load structured data using JSON.
-- Create reusable methods for deposits, withdrawals and PIN changes.
-- Validate user input and handle errors.
-- Maintain a transaction history across program restarts.
+- Applying classes, objects and encapsulation in a practical Python project.
+- Reading and writing structured data with JSON.
+- Validating user input and handling common errors.
+- Maintaining transaction history and timestamps.
+- Writing automated unit tests for core account operations.
 
-## Important Note
+## Limitations & Responsible Use
 
-This is a beginner-level educational project, **not real banking software**. It does not connect to a bank or use a production database or authentication system. PIN hashing is included as a learning example and does not make this application suitable for real financial use. Never enter real banking credentials or personal financial information.
+This is an educational console application, **not production banking software**. It does not connect to a bank, use a production database, or provide enterprise-grade authentication, authorization, auditing or encryption. The PIN hashing implementation is a learning demonstration only. Never enter real banking credentials or personal financial information.
 
 ## Author
 
-Lakshay Kumar
-
-[GitHub Profile](https://github.com/lakshaykumar20054-debug)
+**Lakshay Kumar**  
+[GitHub Profile](https://github.com/lakshaykumar20054-debug) · [Project Repository](https://github.com/lakshaykumar20054-debug/Banking-Management-System)
